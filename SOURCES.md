@@ -1,4 +1,12 @@
-# 一手来源（查阅：2026-10-29）
+# 一手来源
+
+## 3.9.1（2026-11-28）
+
+- [作者发布说明](https://github.com/doktor83/SRBMiner-Multi/releases/tag/3.9.1)：版本、变更及 Linux 归档 MD5 `7576bfb1bfdc68a53986acace25e8901`。
+- [官方附件列表](https://github.com/doktor83/SRBMiner-Multi/releases/expanded_assets/3.9.1)：`SRBMiner-Multi-3-9-1-Linux.tar.gz` 的 SHA256 为 `61ade56fea80541988d285f88906a7c4cb8783bf3aeb8c2efb4b34c21bb7c8c0`。
+- [3.9.1 官方 README 与许可](https://github.com/doktor83/SRBMiner-Multi/blob/3.9.1/README.md#license)。启动镜像不打包矿工。
+
+## 3.8.1（2026-10-29）
 
 - [SRBMiner 3.8.1 发布](https://github.com/doktor83/SRBMiner-Multi/releases/tag/3.8.1)：版本、归档 MD5、NVIDIA Pearl 更新。
 - [3.8.1 参数](https://github.com/doktor83/SRBMiner-Multi/blob/3.8.1/Parameters)：algorithm、disable-cpu、tls、gpu-disable-oc、autotune-no-load。
