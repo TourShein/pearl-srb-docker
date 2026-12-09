@@ -1,16 +1,16 @@
 # Pearl / SRBMiner：Unraid 拉取运行
 
-**3.9.1 镜像标签：`ghcr.io/tourshein/pearl-srb-docker:bootstrap-3.9.1`。发布状态请查看 [GitHub Actions](https://github.com/TourShein/pearl-srb-docker/actions)。旧标签保留，可回退到 `bootstrap-3.8.1`。尚未做真实 GPU / Unraid 挖矿验证。**
+**3.9.3 镜像标签：`ghcr.io/tourshein/pearl-srb-docker:bootstrap-3.9.3`。发布状态请查看 [GitHub Actions](https://github.com/TourShein/pearl-srb-docker/actions)。旧标签保留，可回退到 `bootstrap-3.9.1`。尚未做真实 GPU / Unraid 挖矿验证。**
 
-这个镜像不是空壳手工装矿工：镜像带运行库与启动器，**你第一次启动时自动从原作者下载 SRBMiner 3.9.1，校验固定 SHA256，然后执行挖矿**。后续启动复用专用缓存，不需再手动下载/挂载矿工。镜像层不打包或再分发闭源矿工。
+这个镜像不是空壳手工装矿工：镜像带运行库与启动器，**你第一次启动时自动从原作者下载 SRBMiner 3.9.3，校验固定 SHA256，然后执行挖矿**。后续启动复用专用缓存，不需再手动下载/挂载矿工。镜像层不打包或再分发闭源矿工。
 
 ## 为什么没有预装二进制
 
-[3.9.1 官方许可](https://github.com/doktor83/SRBMiner-Multi/blob/3.9.1/README.md#license) 限制未经作者事先书面许可再分发、发布专有 GPU 二进制或将其并入其他产品；本项目尚无此授权。因此公开镜像只包含我们自己的启动器与运行库，不再分发 SRBMiner。运行时由用户从原作者取得完整、未修改的官方发布包，仅在用户有权使用的硬件上使用；这不改变上游条款，也不是法律保证。包内第三方组件许可不等于 SRBMiner 整体再分发许可。
+[3.9.3 官方许可](https://github.com/doktor83/SRBMiner-Multi/blob/3.9.3/README.md#license) 限制包括再分发、发布、并入其他产品及其他使用在内的行为，除非权利人事先书面许可或适用法律另有规定；本项目尚无此授权。因此公开镜像只包含我们自己的启动器与运行库，不再分发 SRBMiner。运行时由用户从原作者取得完整、未修改的官方发布包，仅在用户有权使用的硬件上使用；这不改变上游条款，也不是法律保证。包内第三方组件许可不等于 SRBMiner 整体再分发许可。
 
 ## 升级与回退
 
-已有 Unraid 容器只需把 Repository 改为上面的 `bootstrap-3.9.1` 标签，再由你更新/启动；钱包、GPU 和其他安全设置不必更改。3.9.1 会首次下载自己的归档，后续复用缓存。若需回退，把标签改回 `ghcr.io/tourshein/pearl-srb-docker:bootstrap-3.8.1`。不同版本缓存文件分开保存，不删除旧缓存，也不覆盖旧镜像标签。
+已有 Unraid 容器只需把 Repository 改为上面的 `bootstrap-3.9.3` 标签，再由你更新/启动；钱包、GPU 和其他安全设置不必更改。3.9.3 会首次下载自己的归档，后续复用缓存。若需回退，把标签改回 `ghcr.io/tourshein/pearl-srb-docker:bootstrap-3.9.1`。不同版本缓存文件分开保存，不删除旧缓存，也不覆盖旧镜像标签。
 
 ## 两步启动
 
@@ -51,14 +51,14 @@ Compose 使用 UID/GID 10001、只读根目录、drop ALL capabilities、no-new-
 
 ## 固定版本与验证
 
-原始下载：[作者 SRBMiner 3.9.1 Linux](https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.1/SRBMiner-Multi-3-9-1-Linux.tar.gz)
+原始下载：[作者 SRBMiner 3.9.3 Linux](https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.3/SRBMiner-Multi-3-9-3-Linux.tar.gz)
 
 ```
-SHA256 61ade56fea80541988d285f88906a7c4cb8783bf3aeb8c2efb4b34c21bb7c8c0
-MD5    7576bfb1bfdc68a53986acace25e8901
+SHA256 cd0643aa09052229e6238b7121b3384b329b1d9757b735047c923d71ddbd2476
+MD5    e4e3ac2ad1e2a795642ab3bcfb9a9d70
 ```
 
-SHA256 取自 GitHub 官方 Linux 发布附件的 digest；MD5 取自作者发布说明。它不是作者签名或安全审计。运行时使用强 SHA256，不允许环境变量覆盖版本、下载 URL 或 hash。升级需要审阅后改代码并发布新标签。
+下载作者 Linux 归档后独立计算 SHA256 与 MD5，分别与 GitHub 发布附件的 digest 和作者发布说明一致。它不是作者签名或安全审计。运行时使用强 SHA256，不允许环境变量覆盖版本、下载 URL 或 hash。升级需要审阅后改代码并发布新标签。
 
 `tests/test_recipe.py` 只生成并执行我们自己的打印参数 mock，验证输入、默认 TLS 端口、归档校验/缓存/解包；从不执行真正矿工（也不执行其 help/version）。CI 手动触发构建，可选择发布 GHCR；容器 smoke 使用 `--network none` 且缺少钱包，必须在下载前失败。详见 [验证范围](VALIDATION.md) 和 [来源](SOURCES.md)。
 

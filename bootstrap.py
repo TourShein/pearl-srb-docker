@@ -11,10 +11,10 @@ import tempfile
 import urllib.request
 from validate import validate
 
-VERSION = '3.9.1'
-RELEASE = 'SRBMiner-Multi-3-9-1'
-URL = 'https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.1/SRBMiner-Multi-3-9-1-Linux.tar.gz'
-SHA256 = '61ade56fea80541988d285f88906a7c4cb8783bf3aeb8c2efb4b34c21bb7c8c0'
+VERSION = '3.9.3'
+RELEASE = 'SRBMiner-Multi-3-9-3'
+URL = 'https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.3/SRBMiner-Multi-3-9-3-Linux.tar.gz'
+SHA256 = 'cd0643aa09052229e6238b7121b3384b329b1d9757b735047c923d71ddbd2476'
 CACHE = Path('/var/cache/pearl')
 MAX_BYTES = 128 * 1024 * 1024
 

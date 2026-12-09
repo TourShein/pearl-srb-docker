@@ -129,16 +129,17 @@ class Tests(unittest.TestCase):
         self.assertNotIn('/.dockerenv',(ROOT/'entrypoint.sh').read_text())
 
     def test_release_pins_and_publish_tags(self):
-        self.assertEqual(b.VERSION, '3.9.1')
-        self.assertEqual(b.RELEASE, 'SRBMiner-Multi-3-9-1')
-        self.assertEqual(b.URL, 'https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.1/SRBMiner-Multi-3-9-1-Linux.tar.gz')
-        self.assertEqual(b.SHA256, '61ade56fea80541988d285f88906a7c4cb8783bf3aeb8c2efb4b34c21bb7c8c0')
+        self.assertEqual(b.VERSION, '3.9.3')
+        self.assertEqual(b.RELEASE, 'SRBMiner-Multi-3-9-3')
+        self.assertEqual(b.URL, 'https://github.com/doktor83/SRBMiner-Multi/releases/download/3.9.3/SRBMiner-Multi-3-9-3-Linux.tar.gz')
+        self.assertEqual(b.SHA256, 'cd0643aa09052229e6238b7121b3384b329b1d9757b735047c923d71ddbd2476')
         compose = (ROOT/'compose.yaml').read_text()
-        self.assertIn('image: ghcr.io/tourshein/pearl-srb-docker:bootstrap-3.9.1', compose)
+        self.assertIn('image: ghcr.io/tourshein/pearl-srb-docker:bootstrap-3.9.3', compose)
         workflow = (ROOT/'.github/workflows/runtime-image.yml').read_text()
-        self.assertIn('docker push "$IMAGE:bootstrap-3.9.1"', workflow)
+        self.assertIn('docker push "$IMAGE:bootstrap-3.9.3"', workflow)
         self.assertNotIn('bootstrap-3.8.0', workflow)
         self.assertNotIn('bootstrap-3.8.1', workflow)
+        self.assertNotIn('bootstrap-3.9.1', workflow)
         self.assertNotIn(':latest', workflow)
 
     def test_upgrade_preserves_rollback_cache(self):
@@ -146,15 +147,18 @@ class Tests(unittest.TestCase):
             root = Path(d)
             cache = root/'cache'
             cache.mkdir()
-            old = cache/'srb-3.8.1.tar.gz'
-            old.write_bytes(b'previous version cache must remain untouched')
+            old_archives = {cache/'srb-3.9.1.tar.gz': b'3.9.1 rollback cache',
+                            cache/'srb-3.8.1.tar.gz': b'3.8.1 rollback cache'}
+            for old, contents in old_archives.items():
+                old.write_bytes(contents)
             fixture = root/'mock.tar.gz'
             self.archive(fixture)
             with mock.patch.object(b, 'SHA256', b.digest(fixture)), mock.patch.object(b, 'download', side_effect=lambda p:p.write_bytes(fixture.read_bytes())):
                 binary = b.prepare(cache, root)
             self.assertEqual(binary.parent.name, b.RELEASE)
-            self.assertEqual(old.read_bytes(), b'previous version cache must remain untouched')
-            self.assertTrue((cache/'srb-3.9.1.tar.gz').is_file())
+            for old, contents in old_archives.items():
+                self.assertEqual(old.read_bytes(), contents)
+            self.assertTrue((cache/'srb-3.9.3.tar.gz').is_file())
 
     def test_environment_cannot_override_release(self):
         env = dict(os.environ, VERSION='0.0.0', URL='https://example.org/other', SHA256='0'*64, PYTHONPATH=str(ROOT))
