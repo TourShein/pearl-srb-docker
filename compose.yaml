@@ -1,7 +1,7 @@
 services:
   pearl:
     platform: linux/amd64
-    image: ghcr.io/tourshein/pearl-srb-docker:bootstrap-3.9.1
+    image: ghcr.io/tourshein/pearl-srb-docker:bootstrap-3.9.3
     pull_policy: always
     init: true
     restart: "no"

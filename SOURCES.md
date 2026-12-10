@@ -1,5 +1,11 @@
 # 一手来源
 
+## 3.9.3（2026-12-03）
+
+- [作者发布说明](https://github.com/doktor83/SRBMiner-Multi/releases/tag/3.9.3)：提到 NVIDIA RTX 40 系列的 PearlHash 能效改进；本项目未实测。Linux 归档 MD5 `e4e3ac2ad1e2a795642ab3bcfb9a9d70`。
+- [官方附件列表](https://github.com/doktor83/SRBMiner-Multi/releases/expanded_assets/3.9.3)：Linux 归档 SHA256 `cd0643aa09052229e6238b7121b3384b329b1d9757b735047c923d71ddbd2476`。独立下载并计算，两种校验值均匹配。
+- [3.9.3 官方 README 与许可](https://github.com/doktor83/SRBMiner-Multi/blob/3.9.3/README.md#license)。镜像仍不预装矿工，也未启用调压或自动调优。
+
 ## 3.9.1（2026-11-28）
 
 - [作者发布说明](https://github.com/doktor83/SRBMiner-Multi/releases/tag/3.9.1)：版本、变更及 Linux 归档 MD5 `7576bfb1bfdc68a53986acace25e8901`。
